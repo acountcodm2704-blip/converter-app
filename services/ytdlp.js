@@ -78,12 +78,33 @@ function cariFileHasil(idUnik) {
   return nama ? path.join(FOLDER_TMP, nama) : null;
 }
 
+// Hapus semua file sisa milik satu unduhan (termasuk .part)
+function hapusSisa(idUnik) {
+  try {
+    for (const nama of fs.readdirSync(FOLDER_TMP)) {
+      if (nama.startsWith(idUnik)) {
+        fs.unlinkSync(path.join(FOLDER_TMP, nama));
+      }
+    }
+  } catch {}
+}
+
+// Jalankan yt-dlp; kalau gagal, bersihkan sisa lalu lempar error lagi
+async function jalankanDenganBersih(idUnik, args) {
+  try {
+    await jalankanYtdlp(args);
+  } catch (err) {
+    hapusSisa(idUnik);
+    throw err;
+  }
+}
+
 async function downloadMp3(url, bitrate = 128) {
   bitrate = Number(bitrate);
   if (![128, 192].includes(bitrate)) bitrate = 128;
 
   const idUnik = crypto.randomUUID();
-  await jalankanYtdlp([
+  await jalankanDenganBersih(idUnik, [
     '--no-playlist',
     '--match-filter', 'duration<=1800',
     '-x', '--audio-format', 'mp3',
@@ -93,7 +114,10 @@ async function downloadMp3(url, bitrate = 128) {
   ]);
 
   const file = cariFileHasil(idUnik);
-  if (!file) throw new Error('File hasil tidak ditemukan');
+  if (!file) {
+    hapusSisa(idUnik);
+    throw new Error('File hasil tidak ditemukan');
+  }
   return file;
 }
 
@@ -102,7 +126,7 @@ async function downloadMp4(url, height = 720) {
   if (!Number.isInteger(height) || height < 100 || height > 4320) height = 720;
 
   const idUnik = crypto.randomUUID();
-  await jalankanYtdlp([
+  await jalankanDenganBersih(idUnik, [
     '--no-playlist',
     '--match-filter', 'duration<=1800',
     '-f', `bv*[height<=${height}]+ba/b[height<=${height}]`,
@@ -112,7 +136,10 @@ async function downloadMp4(url, height = 720) {
   ]);
 
   const file = cariFileHasil(idUnik);
-  if (!file) throw new Error('File hasil tidak ditemukan');
+  if (!file) {
+    hapusSisa(idUnik);
+    throw new Error('File hasil tidak ditemukan');
+  }
   return file;
 }
 
