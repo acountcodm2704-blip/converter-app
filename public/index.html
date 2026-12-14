@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mp4 &amp; Mp3 Converter - Ubah Link Video jadi MP3 atau MP4</title>
+  <meta name="description" content="Ubah link video YouTube, Instagram, dan TikTok jadi MP3 atau MP4. Gratis, tanpa akun, tanpa iklan.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="menu">
+      <a href="/">Beranda</a>
+      <a href="#faq">FAQ</a>
+      <button id="tombol-tema" class="tombol-tema" type="button" aria-label="Ganti tema"></button>
+    </nav>
+  </header>
+
+  <main class="utama">
+
+    <section class="hero">
+      <h1 class="logo-besar">Konverter<span>Video</span></h1>
+      <p class="tagline">Online Video Converter</p>
+    </section>
+
+    <section class="kotak">
+      <p class="label-link">Tempel link video YouTube, Instagram, atau TikTok di sini</p>
+
+      <div class="baris-link">
+        <input id="kolom-link" class="kolom-link" type="url"
+               placeholder="https://..." autocomplete="off">
+        <button id="tombol-konversi" class="tombol-konversi" type="button">Konversi</button>
+      </div>
+
+      <div class="baris-format">
+        <div class="tab-format" role="tablist">
+          <button id="tab-mp3" class="tab aktif" type="button" role="tab" aria-selected="true">mp3</button>
+          <button id="tab-mp4" class="tab" type="button" role="tab" aria-selected="false">mp4</button>
+        </div>
+
+        <select id="pilih-mp3" class="pilihan" aria-label="Kualitas mp3">
+          <option value="128">128 kbps</option>
+          <option value="192" selected>192 kbps</option>
+        </select>
+
+        <select id="pilih-mp4" class="pilihan sembunyi" aria-label="Resolusi mp4">
+          <option value="">Terbaik</option>
+        </select>
+      </div>
+
+      <p id="pesan" class="pesan sembunyi" role="alert"></p>
+    </section>
+
+    <section id="hasil" class="kotak hasil sembunyi">
+      <img id="hasil-gambar" class="hasil-gambar" alt="Gambar kecil video" referrerpolicy="no-referrer">
+      <div class="hasil-teks">
+        <h2 id="hasil-judul" class="hasil-judul"></h2>
+        <p id="hasil-durasi" class="hasil-durasi"></p>
+        <button id="tombol-unduh" class="tombol-unduh" type="button">Unduh</button>
+      </div>
+    </section>
+
+    <article class="artikel">
+      <h2>Konverter video ke MP3 dan MP4</h2>
+      <p>KonverterVideo mengubah link video dari YouTube, Instagram, dan TikTok menjadi file MP3 (audio saja) atau MP4 (video). Gratis, tanpa akun, tanpa iklan, dan langsung dari browser, jadi tidak perlu pasang aplikasi.</p>
+
+      <h2 id="cara">Cara download video jadi MP3</h2>
+      <ol>
+        <li><strong>Salin link.</strong> Buka videonya di aplikasi atau browser, lalu salin linknya lewat tombol Bagikan atau dari bilah alamat.</li>
+        <li><strong>Tempel dan pilih.</strong> Tempel link di kotak di atas, pilih mp3 untuk audio atau mp4 untuk video, lalu ketuk Konversi.</li>
+        <li><strong>Unduh.</strong> Tunggu sebentar, lalu ketuk Unduh. File tersimpan di folder unduhan perangkatmu.</li>
+      </ol>
+
+      <h2>Download video dengan suara (MP4)</h2>
+      <p>Pilih tab mp4 kalau kamu mau menyimpan videonya. Setelah link dikonversi, daftar resolusi yang tersedia untuk video itu muncul di pilihan sebelah kanan. Pilih yang pas dengan layarmu, atau yang lebih kecil kalau mau hemat kuota.</p>
+
+      <h2>Kenapa pakai KonverterVideo</h2>
+      <ul>
+        <li><strong>Praktis:</strong> tempel link, pilih format, ketuk Konversi.</li>
+        <li><strong>Pilih kualitas MP3:</strong> 128 kbps untuk file lebih kecil, 192 kbps untuk suara lebih jernih.</li>
+        <li><strong>Pilih resolusi MP4</strong> sesuai yang tersedia di videonya.</li>
+        <li><strong>Tanpa akun dan tanpa iklan.</strong></li>
+        <li><strong>File sementara dihapus otomatis</strong> dari server setelah dipakai.</li>
+        <li><strong>Cocok untuk video sampai 30 menit:</strong> lagu, klip, dan video pendek.</li>
+      </ul>
+
+      <h2>Di HP dan komputer</h2>
+      <p>Buka KonverterVideo di browser HP Android, iPhone, atau komputer Windows dan Mac. Tidak ada yang perlu dipasang.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <details>
+        <summary>Situs apa saja yang didukung?</summary>
+        <p>YouTube, Instagram, dan TikTok.</p>
+      </details>
+      <details>
+        <summary>Berapa panjang video yang boleh?</summary>
+        <p>Maksimal 30 menit.</p>
+      </details>
+      <details>
+        <summary>Kenapa konversinya gagal?</summary>
+        <p>Videonya bisa saja privat atau sudah dihapus. Kadang YouTube juga memblokir server untuk sementara, jadi coba lagi nanti.</p>
+      </details>
+      <details>
+        <summary>Video apa saja yang boleh diunduh?</summary>
+        <p>Hanya untuk pemakaian pribadi dan konten yang kamu berhak simpan.</p>
+      </details>
+    </article>
+
+  </main>
+
+  <footer class="footer">
+    <p>Hanya untuk pemakaian pribadi dan konten yang kamu berhak simpan. Hormati hak cipta pembuat video.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

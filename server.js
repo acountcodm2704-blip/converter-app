@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const apiRouter = require('./routes/api');
@@ -16,6 +17,7 @@ const pembatas = rateLimit({
 });
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(['/api/info', '/api/download'], pembatas);
 app.use('/api', apiRouter);
 
