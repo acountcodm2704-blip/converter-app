@@ -5,7 +5,10 @@ const apiRouter = require('./routes/api');
 const { mulaiPembersih } = require('./services/pembersih');
 
 const app = express();
-const PORT = 3000;
+
+// Di belakang proxy hosting: percayai 1 lapis proxy supaya rate limit membaca IP pengguna yang asli
+app.set('trust proxy', 1);
+const PORT = process.env.PORT || 3000;
 
 // Batas permintaan: 10 per menit untuk tiap pengguna
 const pembatas = rateLimit({
