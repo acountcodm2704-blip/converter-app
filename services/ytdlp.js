@@ -106,7 +106,7 @@ async function downloadMp3(url, bitrate = 128) {
   const idUnik = crypto.randomUUID();
   await jalankanDenganBersih(idUnik, [
     '--no-playlist',
-    '--match-filter', 'duration<=1800',
+    '--match-filter', 'duration<=?1800',
     '-x', '--audio-format', 'mp3',
     '--audio-quality', `${bitrate}K`,
     '-o', path.join(FOLDER_TMP, `${idUnik}.%(ext)s`),
@@ -128,7 +128,7 @@ async function downloadMp4(url, height = 720) {
   const idUnik = crypto.randomUUID();
   await jalankanDenganBersih(idUnik, [
     '--no-playlist',
-    '--match-filter', 'duration<=1800',
+    '--match-filter', 'duration<=?1800',
     '-f', `bv*[height<=${height}]+ba/b[height<=${height}]`,
     '--merge-output-format', 'mp4',
     '-o', path.join(FOLDER_TMP, `${idUnik}.%(ext)s`),
