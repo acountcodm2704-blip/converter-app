@@ -565,3 +565,11 @@ html { -webkit-text-size-adjust: 100%; }
   .logo-besar { font-size: 2.1rem; }
   .menu { gap: 20px; }
 }
+
+/* ===== Perbaikan dropdown tema gelap ===== */
+:root { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+.pilihan option {
+  background: var(--kartu);
+  color: var(--teks);
+}
