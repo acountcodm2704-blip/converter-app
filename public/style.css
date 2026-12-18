@@ -573,3 +573,14 @@ html { -webkit-text-size-adjust: 100%; }
   background: var(--kartu);
   color: var(--teks);
 }
+
+/* ===== Logo gambar ===== */
+.logo-gambar {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 10px;
+}
+@media (max-width: 480px) {
+  .logo-gambar { width: 56px; height: 56px; }
+}
