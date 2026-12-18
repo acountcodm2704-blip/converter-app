@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const SITUS_BOLEH = ['youtube.com', 'youtu.be', 'instagram.com', 'tiktok.com'];
+const SITUS_BOLEH = ['instagram.com', 'tiktok.com'];
 const FOLDER_TMP = path.join(__dirname, '..', 'tmp');
 
 function cekLink(teks) {

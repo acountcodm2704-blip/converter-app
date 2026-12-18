@@ -106,7 +106,7 @@ function hapusPesan() {
 }
 
 // Pilih pesan: 429 dapat pesan khusus, lalu pesan dari server, lalu pesan umum
-const SITUS_DIDUKUNG = ['youtube.com', 'youtu.be', 'instagram.com', 'tiktok.com'];
+const SITUS_DIDUKUNG = ['instagram.com', 'tiktok.com'];
 
 // true = situs didukung, false = situs lain, null = bukan alamat web
 function situsDidukung(teksLink) {
